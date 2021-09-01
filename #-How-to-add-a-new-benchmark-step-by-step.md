@@ -1,4 +1,3 @@
-# How to add a new benchmark step-by-step
 
 Please read and understand the [README.md](https://github.com/automl/HPOBench/blob/master/README.md) first before adding a new benchmark.
 
