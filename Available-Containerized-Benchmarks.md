@@ -31,3 +31,5 @@
 | RandomForestBenchmark*             | ml_tabular_benchmarks | Works on models: ['lr', 'svm', 'xgb', 'rf', 'nn']           | 
 
 ⁺ these benchmarks are not yet final and might change
+
+**Note:** All containers are uploaded [here](https://gitlab.tf.uni-freiburg.de/muelleph/hpobench-registry/container_registry)
