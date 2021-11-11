@@ -46,7 +46,7 @@ For more details, we refer to the code of each benchmark in `hpobench.benchmark.
 | paramnet_benchmark | ParamNetReduced*OnStepsBenchmark   | paramnet           | surrogate | Same as above, but with a reduced search space |
 | paramnet_benchmark | ParamNet*OnTimeBenchmark           | paramnet           | surrogate | Same as above, but with time as the fidelity |
 | paramnet_benchmark | ParamNetReduced*OnTimeBenchmark    | paramnet           | surrogate | Same as above, but with a reduced search space and time as the fidelity |
-| paramnet_benchmark | SurrogateSVMBenchmark              | surrogate_svm      | surrogate | Random forest surrogate of a SVM on MNIST | 
+| svm_benchmark | SurrogateSVMBenchmark              | surrogate_svm      | surrogate | Random forest surrogate of a SVM on MNIST | 
 
 ## benchmarks.od
 
