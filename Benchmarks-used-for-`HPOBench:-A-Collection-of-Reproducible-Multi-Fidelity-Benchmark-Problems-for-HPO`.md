@@ -1,4 +1,6 @@
-For `HPOBench: A Collection of Reproducible Multi-Fidelity Benchmark Problems for HPO` we used the following *existing community* benchmarks:
+For `HPOBench: A Collection of Reproducible Multi-Fidelity Benchmark Problems for HPO` we used the following 
+
+### *existing community* benchmarks
 
 | family | container version | benchmarks | 
 |--------|-------------------|------------|
@@ -9,5 +11,11 @@ For `HPOBench: A Collection of Reproducible Multi-Fidelity Benchmark Problems fo
 | ml.pybnn | 0.0.4 | [`BNNOnProteinStructure`, `BNNOnYearPrediction`] |
 | rl.cartpole | 0.0.4 | [`CartpoleReduced`] |
 | surrogates.paramnet_benchmark | 0.0.4 | [`ParamNetReducedAdultOnTimeBenchmark`, `ParamNetReducedHiggsOnTimeBenchmark`, `ParamNetReducedLetterOnTimeBenchmark`, `ParamNetReducedMnistOnTimeBenchmark`, `ParamNetReducedOptdigitsOnTimeBenchmark`, `ParamNetReducedPokerOnTimeBenchmark`] |
+
+### and *existing community* benchmarks
+
+| family | container version | benchmarks | 
+|--------|-------------------|------------|
+| ml.tabular_benchmark | - | TabularBenchmark for `model = ['lr', 'svm', 'xgb', 'rf', 'nn')` |
 
 We host all code to recreate the experiments in this repo: https://github.com/automl/HPOBenchExperimentUtils
