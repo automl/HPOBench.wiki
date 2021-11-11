@@ -1,35 +1,63 @@
+# A list of all available benchmarks
 
-| Benchmark Name                    | Container Name     | Additional Info                      |
-| :-------------------------------- | ------------------ | ------------------------------------ |
-| BNNOn*                            | pybnn              | There are 4 benchmark in total (ToyFunction, BostonHousing, ProteinStructure, YearPrediction) |
-| CartpoleFull                      | cartpole           | Not deterministic.                    |
-| CartpoleReduced                   | cartpole           | Not deterministic.                    |
-| SliceLocalizationBenchmark        | tabular_benchmarks | Loading may take several minutes.     |
-| ProteinStructureBenchmark         | tabular_benchmarks | Loading may take several minutes.     |
-| NavalPropulsionBenchmark          | tabular_benchmarks | Loading may take several minutes.     |
-| ParkinsonsTelemonitoringBenchmark | tabular_benchmarks | Loading may take several minutes.     |
-| NASCifar10*Benchmark              | nasbench_101       | Loading may take several minutes. There are 3 benchmark in total (A, B, C) |
-| *NasBench201Benchmark             | nasbench_201       | Loading may take several minutes. There are 3 benchmarks in total (Cifar10Valid, Cifar100, ImageNet)   |
-| NASBench1shot1SearchSpace*Benchmark | nasbench_1shot1   | Loading may take several minutes. There are 3 benchmarks in total (1,2,3) |
-| ParamNet*OnStepsBenchmark          | paramnet           | There are 6 benchmarks in total (Adult, Higgs, Letter, Mnist, Optdigits, Poker) |
-| ParamNet*OnTimeBenchmark           | paramnet           | There are 6 benchmarks in total (Adult, Higgs, Letter, Mnist, Optdigits, Poker) |
-| SurrogateSVMBenchmark              | surrogate_svm      | Random Forest Surrogate of a SVM on MNIST | 
-| Learna⁺                            | learna_benchmark   | Not deterministic.                        |
-| MetaLearna⁺                        | learna_benchmark   | Not deterministic.                        |
-| XGBoostBenchmark⁺ (old)            | xgboost_benchmark  | Works with OpenML task ids. |
-| XGBoostExtendedBenchmark⁺ (old)    | xgboost_benchmark  | Works with OpenML task ids + Contains Additional Parameter `Booster |
-| SupportVectorMachine⁺ (old)        | svm_benchmark      | Works with OpenML task ids. |
-| ODAutoencoder                      | outlier_detection  | Includes 15 data sets.                    |
-| ODKernelDensityEstimation          | outlier_detection  | Includes 15 data sets.                    |
-| ODOneClassSupportVectorMachine     | outlier_detection  | Includes 15 data sets.                    |
-| HistGBBenchmark*                   | ml_mmfb            | There are 3 benchmarks in total (Multi-Multi-Fidelity, MF, BB) | 
-| LRBenchmark*                       | ml_mmfb            | There are 3 benchmarks in total (Multi-Multi-Fidelity, MF, BB) | 
-| NNBenchmark*                       | ml_mmfb            | There are 3 benchmarks in total (Multi-Multi-Fidelity, MF, BB) | 
-| RandomForestBenchmark*             | ml_mmfb            | There are 3 benchmarks in total (Multi-Multi-Fidelity, MF, BB) | 
-| SVMBenchmark*                      | ml_mmfb            | There are 3 benchmarks in total (Multi-Multi-Fidelity, MF, BB) | 
-| RandomForestBenchmark*             | ml_mmfb            | There are 3 benchmarks in total (Multi-Multi-Fidelity, MF, BB) |  
-| RandomForestBenchmark*             | ml_tabular_benchmarks | Works on models: ['lr', 'svm', 'xgb', 'rf', 'nn']           | 
+For more details, we refer to the code of each benchmark in `hpobench.benchmark.<family>`.
 
-⁺ these benchmarks are not yet final and might change
+## benchmarks.ml
+
+| Family | Name | Type | Note |
+|--------|------|------|------|
+| pybnn  | BNNOn* | raw | There are 4 benchmark in total (`ToyFunction`, `BostonHousing`, `ProteinStructure`, `YearPrediction`) |
+| lr_benchmark  | LRBenchmark                      | raw            | Works on OpenML Dataset IDs |
+| nn_benchmark  | NNBenchmark                      | raw            | Works on OpenML Dataset IDs |
+| rf_benchmark  | RandomForestBenchmark            | raw            | Works on OpenML Dataset IDs |
+| svm_benchmark | SVMBenchmark                     | raw            | Works on OpenML Dataset IDs |  
+| tabular_benchmark | TabularBenchmark             | tabular        | Tabular benchmarks for the benchmarks above ('lr', 'svm', 'xgb', 'rf', 'nn') |
+| histgb_benchmark(x) | HistGBBenchmark               | raw            | Works on OpenML Dataset IDs |
+| xgboost_old | XGBoost*Benchmark(x)    | raw | Works with OpenML task ids. `extended` contains Additional Parameter `Booster |
+| svm_benchmark_old | SupportVectorMachine(x)        | raw | Works with OpenML task ids. |
+
+## benchmarks.rl
+
+| Family | Name | Type | Note |
+|--------|------|------|------|
+| CartpoleFull                      | cartpole         | raw | Not deterministic.                    |
+| CartpoleReduced                   | cartpole         | raw | Not deterministic. Uses a smaller searchspace than `full` |
+| Learna(x)                            | learna_benchmark   | Not deterministic.                        |
+| MetaLearna(x)                        | learna_benchmark   | Not deterministic.                        |
+
+## benchmarks.nas
+
+| Family | Name | Type | Note |
+|--------|------|------|------|
+| tabular_benchmarks | *Benchmark        | tabular(+) | There are 4 benchmarks (`SlizeLocalization`, `ProteinStructure`, `NavalPropulsion`, `ParkinsonsTelemonitoring`) |
+| tabular_benchmarks | *BenchmarkOriginal | tabular(+) | Same as above, but with a higher lower fidelity of `3` |
+| nasbench_101 | NASCifar10*Benchmark | tabular(+) | There are 3 benchmark in total (A, B, C) |
+| nasbench_201 | *NasBench201Benchmark| tabular(+) | There are 3 benchmarks in total (Cifar10Valid, Cifar100, ImageNet) |
+| nasbench_201 | *NasBench201BenchmarkOriginal | tabular(+) | Same as above, but with a higher lower fidelity of `12` |
+| nasbench_1shot1 | NASBench1shot1SearchSpace*Benchmark | tabular(+) | There are 3 benchmarks in total (1,2,3) |
+
+
+
+## benchmarks.surrogates
+
+| Family | Name | Type | Note |
+|--------|------|------|------|
+| paramnet_benchmark | ParamNet*OnStepsBenchmark          | paramnet           | surrogate | Random forest surrogate. There are 6 benchmarks in total (Adult, Higgs, Letter, Mnist, Optdigits, Poker) |
+| paramnet_benchmark | ParamNetReduced*OnStepsBenchmark   | paramnet           | surrogate | Same as above, but with a reduced search space |
+| paramnet_benchmark | ParamNet*OnTimeBenchmark           | paramnet           | surrogate | Same as above, but with time as the fidelity |
+| paramnet_benchmark | ParamNetReduced*OnTimeBenchmark    | paramnet           | surrogate | Same as above, but with a reduced search space and time as the fidelity |
+| paramnet_benchmark | SurrogateSVMBenchmark              | surrogate_svm      | surrogate | Random forest surrogate of a SVM on MNIST | 
+
+## benchmarks.od
+
+| Family | Name | Type | Note |
+|--------|------|------|------|
+| od_ae(x)  | ODAutoencoder | raw | Works on 15 datasets (`annthyroid`, `arrhythmia`, `breastw`, `cardio`, `ionosphere`, `mammography`, `musk`, `optdigits`, `pendigits`, `pima`, `satellite`, `satimage-2`, `thyroid`, `vowels`, `wbc`) |
+| od_kde(x) | ODKernelDensityEstimation | raw | Works on 15 datasets (see above). **No fidelities available** |
+| od_ocsvm(x) | ODOneClassSupportVectorMachine | raw | Works on 15 datasets (see above). **No fidelities available** |
+
+**Note**:
+  * (x) experimental benchmarks, i.e. not yet tested or used for benchmarking
+  * (+) Tabular benchmarks might take a few minutes to load.
 
 **Note:** All containers are uploaded [here](https://gitlab.tf.uni-freiburg.de/muelleph/hpobench-registry/container_registry)
