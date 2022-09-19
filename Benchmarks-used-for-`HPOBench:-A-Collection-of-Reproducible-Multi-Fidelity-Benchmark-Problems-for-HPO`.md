@@ -24,3 +24,5 @@ For `HPOBench: A Collection of Reproducible Multi-Fidelity Benchmark Problems fo
 
 
 We host all code to recreate the experiments in this repo: https://github.com/automl/HPOBenchExperimentUtils
+
+The best-known values for all benchmarks we used to plot regret can be found here: https://github.com/automl/HPOBenchExperimentUtils/blob/master/HPOBenchExperimentUtils/utils/plotting_utils.py
